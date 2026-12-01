@@ -384,3 +384,13 @@ title: Wiki Log
   - **MODIFY** `entities/Vue.md` — 「构建与踩坑」加 1 条 VuePress public / VSCode Hover 摘要 + 链接，`updated` → 2026-11-26
   - **MODIFY** `index.md` — Sources 段加随笔分类，Coding Skill 段加 Hover 概念页，DevOps 段加拆分设想页，`Last updated` → 2026-11-26
 - 纪律遵循：内链一律 `[标签](相对路径.md)`；不碰中文原文与 `docs/en/`；两篇 new 合并为一个 manifest / 一次 push / 一个 PR，每篇各有独立 concept 页
+
+## [2026-12-01] ingest | 010-关于「调整博客文件结构」的想法其之二 —— 调研后决定维持现状
+- Source article: `docs/complain_diary/2026_11_30.md`（2026-11-30 发布，随笔 · 博客结构调整想法其之二）
+- 定位：该文是 009 号 ingest 中 `concepts/Blog-and-Archive-Site-Split-Plan.md` 的直接续篇（同一议题的「其之二」），因此**原地更新既有概念页、不新建页面**——「博客要不要拆」这一条查询不该被拆成两页互相引用
+- Wiki pages modified:
+  - **MODIFY** `concepts/Blog-and-Archive-Site-Split-Plan.md` — 新增 §五「2026-11-30 调研与结论：暂不拆分，维持现状」（2024–2026 个人开发者日报的两条呈现路径对照表 + 判据「是否希望日报作为相对独立的内容产品运营」+ 工程理由：日报每日更新、频率远高于长文，共用一套构建与发布流程可显著降低维护成本）；原 §五/§六 顺延为 §六/§七；§四 末尾注明待定问题已被调研结论挂起；`sources:` 补 2026_11_30 原文，`updated` → 2026-12-01
+  - **MODIFY** `sources/Complain_Diary.md` — 主要内容加 2026-11-30 一条摘要，`sources:` 补该篇，description 补「调研后决定维持现状」，`updated` → 2026-12-01
+  - **MODIFY** `index.md` — 拆分设想页摘要补「2026-11-30 调研后决定维持现状」，`Last updated` → 2026-12-01
+- 未新建 concept 页说明：原文没有引入新方法、新工具或新技术，只对既有设想给出调研与终局判断；独立成页即等于把同一议题切成两页
+- 纪律遵循：内链一律 `[标签](相对路径.md)`；不碰中文原文与 `docs/en/`；概念页 `sources:` 指向 `complain_diary/2026_11_30.md`
