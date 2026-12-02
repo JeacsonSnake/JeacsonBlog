@@ -103,6 +103,13 @@ jobs:
 
     if: github.event_name == 'push' && (startsWith(github.ref, 'refs/heads/wiki-ingest-') || startsWith(github.ref, 'refs/heads/briefing-archive-'))
 
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      BRANCH: ${{ github.ref_name }}
+      # 分支名以 briefing-archive- 开头时目标分支为 daily，否则为 master
+      BASE: ${{ startsWith(github.ref_name, 'briefing-archive-') && 'daily' || 'master' }}
+
     steps:
       - name: Checkout repo & fetch update
         uses: actions/checkout@v4
@@ -117,8 +124,6 @@ jobs:
       - name: Verify branch name
         id: check
         run: |
-          BRANCH="${GITHUB_REF#refs/heads/}"
-          echo "branch=${BRANCH}" >> "$GITHUB_OUTPUT"
           if [[ ! "$BRANCH" =~ ^(wiki-ingest|briefing-archive)-[0-9]{4}-[0-9]{2}-[0-9]{2}(-[a-z0-9._-]+)?$ ]]; then
             echo "::error::Refusing: branch name '$BRANCH' does not match expected wiki-ingest-YYYY-MM-DD(-suffix)? pattern"
             exit 1
@@ -146,12 +151,11 @@ jobs:
       # └──────────────────────────────────────────────────────────────────┘
       - name: Warn if push contains multiple commits
         id: multi
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
         run: |
-          # 这次 push 引入的新 commit 数（HEAD~1..HEAD；首次 push 拉根）
-          BEFORE="${{ github.event.before }}"
-          AFTER="${{ github.sha }}"
-
-          # 首次 push（before 为全 0）时，没有可比较的旧提交
+          # 这次 push 引入的新 commit 数（BEFORE..AFTER；首次 push 或 force-push 时退回 HEAD 计数）
           if [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
             NEW=$(git rev-list --count HEAD)
           elif git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
@@ -168,68 +172,44 @@ jobs:
             echo "::warning::This push introduced ${NEW} commits. PR will only use HEAD commit's message as title/body. Earlier commits will not appear in the PR description."
           fi
 
-      - name: Check if PR already exists
-        id: existing
+      - name: Open pull request (skip when one is already open)
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          BRANCH="${{ steps.check.outputs.branch }}"
-          EXISTING=$(gh pr list \
-            --repo "${{ github.repository }}" \
-            --head "$BRANCH" \
-            --state open \
-            --json number -q 'length')
-          echo "existing=${EXISTING}" >> "$GITHUB_OUTPUT"
-          if [ "$EXISTING" -gt 0 ]; then
-            echo "PR for $BRANCH already exists, skipping creation."
-          fi
-
-      - name: Open pull request
-        if: steps.existing.outputs.existing == '0'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MULTI: ${{ steps.multi.outputs.new_commits }}
         run: |
-          BRANCH="${{ steps.check.outputs.branch }}"
+          if [ "$(gh pr list --repo "$REPO" --head "$BRANCH" --state open --json number -q 'length')" -gt 0 ]; then
+            echo "PR for $BRANCH already exists, skipping creation."
+            exit 0
+          fi
+
           TITLE=$(git log -1 --pretty=%s HEAD)
           BODY=$(git log -1 --pretty=%b HEAD)
-          BASE="master"
           if [ "$MULTI" -gt 1 ]; then
             WARNING="> ⚠️ This PR was opened from a push of ${MULTI} commits. The PR description below reflects only the HEAD commit; earlier commits are not visible here. See the branch's commit history for the full diff."
-            if [ -n "$BODY" ]; then
-              BODY="${WARNING}\n\n${BODY}"
-            else
-              BODY="${WARNING}"
-            fi
+            BODY=$(printf '%s\n\n%s' "$WARNING" "$BODY")
           fi
           if [ -z "$BODY" ]; then
             BODY="Automated LLM Relate PR opened by Hermes deploy key on $(date -u +%FT%TZ)."
           fi
-          if [[ "$BRANCH" == briefing-archive-* ]]; then 
-            BASE="daily"
-          fi
+
           gh pr create \
-            --repo "${{ github.repository }}" \
+            --repo "$REPO" \
             --head "$BRANCH" \
             --base "$BASE" \
             --title "$TITLE" \
             --body "$BODY"
 
       - name: Auto-merge archive PR into daily
-        if: startsWith(steps.check.outputs.branch, 'briefing-archive-')
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        if: startsWith(github.ref_name, 'briefing-archive-')
         run: |
-          BRANCH="${{ steps.check.outputs.branch }}"
           # 早拦一层：PR 文件必须都在归档白名单内
-          BAD=$(gh pr view "$BRANCH" --repo "${{ github.repository }}" --json files \
+          BAD=$(gh pr view "$BRANCH" --repo "$REPO" --json files \
                 --jq '.files[].path' \
                 | grep -vE '^docs/(en/)?Scheduled_Automatic_AI_Industry_Analysis_Report/(daily|monthly)/.+\.md$' || true)
           if [ -n "$BAD" ]; then
             echo "::error::PR 含归档目录以外的文件，拒绝自动合并：$BAD"; exit 1
           fi
           for i in 1 2 3 4 5; do
-            if gh pr merge "$BRANCH" --squash --repo "${{ github.repository }}"; then
+            if gh pr merge "$BRANCH" --squash --repo "$REPO"; then
               echo "merged $BRANCH into daily"; merged=1; break
             fi
             echo "merge attempt $i failed, retry in 5s"; sleep 5
@@ -237,8 +217,5 @@ jobs:
           [ "${merged:-0}" = "1" ] || { echo "::error::merge into daily failed"; exit 1; }
 
       - name: Dispatch daily→master merge (definition pinned to master)
-        if: startsWith(steps.check.outputs.branch, 'briefing-archive-')
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh workflow run daily-to-master.yml --repo "${{ github.repository }}" --ref master
+        if: startsWith(github.ref_name, 'briefing-archive-')
+        run: gh workflow run daily-to-master.yml --repo "$REPO" --ref master
