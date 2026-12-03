@@ -394,3 +394,15 @@ title: Wiki Log
   - **MODIFY** `index.md` — 拆分设想页摘要补「2026-11-30 调研后决定维持现状」，`Last updated` → 2026-12-01
 - 未新建 concept 页说明：原文没有引入新方法、新工具或新技术，只对既有设想给出调研与终局判断；独立成页即等于把同一议题切成两页
 - 纪律遵循：内链一律 `[标签](相对路径.md)`；不碰中文原文与 `docs/en/`；概念页 `sources:` 指向 `complain_diary/2026_11_30.md`
+
+## [2026-12-04] ingest | 011-关于「AI 自动生成文本」的迷思 —— 过度解释与中文翻译腔
+- Source article: `docs/complain_diary/2026_12_03.md`（2026-12-03 发布，随笔）
+- Wiki pages created:
+  - **CREATE** `concepts/AI-Generated-Text-Over-Explanation.md` — AI 把「日志里合理、产出里没必要」的内容写进产物的三种形态（注释复述指令 / 页面把需求写成文案 / 换几种说法重复）；birdalbum 认鸟板块案例（位置与月份默认折叠、横向排布与「把要求做成结构」的对照改造）；四条可复用判据与「人在回路」结论
+  - **CREATE** `concepts/AI-Translationese-in-Chinese.md` — 英文语料占优 → 英文语序 → 中文翻译痕迹的三层拆解（英文结构模仿 / 语境错位 / 成分丢失），每层给中文实例；三层与 7 篇论文的映射表；三条判据（结构删连接词、语境查用例、成分逐条对回限定），并指出自动校验脚本查不出「读起来通顺但少了一层意思」
+- Wiki pages modified:
+  - **MODIFY** `sources/Complain_Diary.md` — 主要内容加 2026-12-03 一条摘要，`sources:` 补该篇，关联段加 2 条概念页链接，tags 补 AI / LLM / Translation，description 与 `updated` → 2026-12-03
+  - **MODIFY** `index.md` — AI Agent 段加 2 条新页链接，`Last updated` → 2026-12-04
+- 未动 entities 说明：原文没有引入新实体（Hermes Agent 只是作者使用的工具，论述对象是「AI 生成文本」这一现象本身），故无 entity 页需要追加引用
+- 拆两页说明：文章用 `---` 明确分成「界面/文档的过度解释」与「中文翻译腔」两条主线，各自回答一个独立查询，因此建两页并互链，而不是塞进一页
+- 纪律遵循：内链一律 `[标签](相对路径.md)`；不碰中文原文与 `docs/en/`；只新建 concept 页，未改写既有概念页
