@@ -5,7 +5,7 @@ title: JeacsonBlog Wiki
 # JeacsonBlog Wiki
 
 > 基于 Karpathy LLM Wiki 模式构建的个人知识库。以博客原始笔记为 source of truth，由 LLM Agent 增量维护。
-> Last updated: 2026-12-04
+> Last updated: 2026-12-06
 
 ## Sources（知识域摘要）
 
@@ -77,6 +77,7 @@ title: JeacsonBlog Wiki
 ### Coding Skill
 - [VSCode 自定义 Snippet（以 ROS2 C++ Publisher 为例）](./concepts/代码片段.md)
 - [VuePress 静态资源与 VSCode Markdown Hover 的路径解析差异](./concepts/VuePress-Public-Assets-VSCode-Markdown-Hover.md)
+- [可给 LLM 使用的第三方 Skill 清单（按工作阶段分组：代码收尾 / 架构 / 需求澄清 / 验证 / UI）](./concepts/LLM-Skill-Collection.md)
 
 ### 计算机网络
 - [DNS→TCP→HTTP→渲染全流程](./concepts/URL到页面显示.md)

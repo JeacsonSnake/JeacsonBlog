@@ -406,3 +406,14 @@ title: Wiki Log
 - 未动 entities 说明：原文没有引入新实体（Hermes Agent 只是作者使用的工具，论述对象是「AI 生成文本」这一现象本身），故无 entity 页需要追加引用
 - 拆两页说明：文章用 `---` 明确分成「界面/文档的过度解释」与「中文翻译腔」两条主线，各自回答一个独立查询，因此建两页并互链，而不是塞进一页
 - 纪律遵循：内链一律 `[标签](相对路径.md)`；不碰中文原文与 `docs/en/`；只新建 concept 页，未改写既有概念页
+
+## [2026-12-06] ingest | 012-一些能够给 LLM 使用的 skill 合集
+- Source article: `docs/learningNote/coding_skill/2026_12_05.md`（2026-12-05 发布，coding_skill · 不定期更新的第三方 skill 清单）
+- Wiki pages created:
+  - **CREATE** `concepts/LLM-Skill-Collection.md` — 9 个第三方 LLM skill 按工作阶段分成五组（代码收尾 / 架构 / 需求澄清 / 验证 / 界面设计），每条给名称、出处（skills.sh 上的 cursor、cloudflare 组织条目，Matt Pocock、Lauren Tan，以及 impeccable.style 与两份个人 GitHub 仓库）；`deslop` 是原文唯一给了全文的一条，单独整理其 diff 判据（多余注释、可信路径上的防御检查、为绕类型加的断言、该提前返回的深层嵌套）与三条护栏（行为不变 / 小步定点改 / 总结 1–3 句）；点出只有它一条有正文、其余需自行点进去读，并约定「不定期更新」应原地扩写本页
+  - 未新建 entity 页说明：清单本身归入既有 [LLM Prompt & Skill](../entities/LLM-Prompt-Skill.md) 实体，不另起实体（它不是一个人 / 组织 / 产品）
+- Wiki pages modified:
+  - **MODIFY** `entities/LLM-Prompt-Skill.md` — 新增「第三方 Skill 合集（2026-12-05）」小段（1 段摘要 + 1 条链接），`related:` 与 `sources:` 各补 1 项，`updated` → 2026-12-06
+  - **MODIFY** `sources/Coding_Skill.md` — 主要内容加「第三方 LLM skill 合集」一条，相关笔记加 `2026_12_05.md`，关联段加 2 条链接，tags 补 LLM / AI Skill，description 与 `updated` → 2026-12-06
+  - **MODIFY** `index.md` — Coding Skill 段加新页链接，`Last updated` → 2026-12-06
+- 纪律遵循：内链一律 `[标签](相对路径.md)`（含指向博客原文的 `../../learningNote/coding_skill/2026_12_05.md`）；不碰中文原文与 `docs/en/`；概念页 `sources:` 指向 `learningNote/coding_skill/2026_12_05.md`；未为凑条目给只有链接的 8 个 skill 编造方法描述

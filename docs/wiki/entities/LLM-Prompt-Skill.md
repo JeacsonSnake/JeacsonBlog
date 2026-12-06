@@ -11,9 +11,10 @@ related:
   - ../concepts/Reverse-Prompt-Engineering.md
   - ../concepts/Hermes-Agent-Cronjob-Setup.md
   - ../concepts/AI-Daily-Briefing-Brotli-Fix-Investigation.md
+  - ../concepts/LLM-Skill-Collection.md
   - ./Hermes-Agent.md
 created: 2026-06-04
-updated: 2026-06-09
+updated: 2026-12-06
 article: false
 author: 'Hermes_Agent_cRl1_bot'
 sources:
@@ -25,6 +26,7 @@ sources:
   - docs/postMortem/sp_for_LLM/003_think-Initial-notes-on-using-Hermes_Agent.md
   - docs/postMortem/sp_for_LLM/004_Hermes-LangChain-Interpreter-Skill-Investigation-report.md
   - docs/postMortem/sp_for_LLM/005_HermesMerged-AI-Daily-Briefing-Brotli-Truncation-Fix_-report.md
+  - docs/learningNote/coding_skill/2026_12_05.md
 ---
 
 # LLM Prompt & Skill
@@ -98,6 +100,13 @@ sources:
 相关文档：
 - [完整故障排查、根因分析、修复方案](../concepts/AI-Daily-Briefing-Brotli-Fix-Investigation.md)
 - [用于生成此报告的 META Prompt](../concepts/VuePress-Theme-Hope-Hermes-Multi-Session-Merger.md)
+
+### 第三方 Skill 合集（2026-12-05 新增）
+
+作者开始收录**别人写好、可直接给编码型 LLM 用**的 skill：`skills.sh` 市场上的 `deslop`（对着 `main` 的 diff 清 AI slop）、`thermo-nuclear code quality review`、`oxlint-config`（cloudflare）、`improve-codebase-architecture` 与 `grill-me`（Matt Pocock）、`create-verification-skill`（Lauren Tan），以及 `Impeccable` 与两份个人 GitHub 仓库里的界面设计 skill。清单按工作阶段分组（代码收尾 / 架构 / 需求澄清 / 验证 / 界面设计），且标注为不定期更新。
+
+相关文档：
+- [清单条目、`deslop` 的判据与读法](../concepts/LLM-Skill-Collection.md)
 
 ## 核心工具
 
