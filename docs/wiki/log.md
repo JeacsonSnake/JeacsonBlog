@@ -417,3 +417,15 @@ title: Wiki Log
   - **MODIFY** `sources/Coding_Skill.md` — 主要内容加「第三方 LLM skill 合集」一条，相关笔记加 `2026_12_05.md`，关联段加 2 条链接，tags 补 LLM / AI Skill，description 与 `updated` → 2026-12-06
   - **MODIFY** `index.md` — Coding Skill 段加新页链接，`Last updated` → 2026-12-06
 - 纪律遵循：内链一律 `[标签](相对路径.md)`（含指向博客原文的 `../../learningNote/coding_skill/2026_12_05.md`）；不碰中文原文与 `docs/en/`；概念页 `sources:` 指向 `learningNote/coding_skill/2026_12_05.md`；未为凑条目给只有链接的 8 个 skill 编造方法描述
+
+## [2026-12-17] ingest | 013-从子 Agent 的 brief 到技能库的闸门 —— 上下文分治、补丁叠加与无人值守的写入
+- Source article: `docs/postMortem/sp_for_LLM/008_Hermes-Subagent-Context-and-Skill-Library-Gates-report.md`（2026-12-15 发布，sp_for_LLM 报告）
+- Wiki pages created:
+  - **CREATE** `concepts/Hermes-Subagent-Context-Design.md` — `delegate_task` 的两条信息通道：父→子只传手写 brief（`CONTEXT:` + `TASK:`），子 agent fresh conversation、默认不注入 `MEMORY`/`USER`、仅显式 workspace 才注入 `AGENTS.md`；子→父只回 summary，双上限 = `min(24,000 字节, (父剩余窗口 × 0.5) ÷ 同批子数)`，超限 head+tail 截断（75/25）并溢出落盘；四条结构性旁路（skills 索引 / workspace / `steer` / `live_transcript`）；与《Why We Need Multi-Agents?》的四条对上与三条差异；Codex / OpenCode 的长期层·会话层·任务层对照
+  - **CREATE** `concepts/Hermes-Skill-Library-Gates.md` — 本地 skill 库的过拟合形态是「补丁叠加」而非「过度概括」（71 个活跃 skill / 1,089 次 patch / 前 10 占 84% / 94 行强断言里约 78% 是资产）；绝对句三条判据（作用域 / 反例 / 替代方案）；7 条只改绝对性不改结论的最小修改；无人值守 Self-improvement review 当天 6 轮 12 处计划外写入；两道闸门：`skills.write_approval` 全量暂存 + memory 侧只拦无人值守 review 的 replace/patch/delete 硬闸；PAST-Bench 通过率表与四种过拟合形态
+- Wiki pages modified:
+  - **MODIFY** `entities/Hermes-Agent.md` — `related:` 补 2 条、`sources:` 补 sp_for_LLM/008；新增「子 Agent 的上下文分治」「技能库的补丁叠加与写入门」两个小节（各 1 段摘要 + 1 条链接，不复制概念正文），`updated` → 2026-12-17
+  - **MODIFY** `sources/PostMortem.md` — tags 补 Skill Library / Subagent / Context Engineering，`sources:` 补 sp_for_LLM/008，sp_for_LLM 节加一条摘要，关联段加 2 条链接，`updated` → 2026-12-17
+  - **MODIFY** `index.md` — AI Agent 段加 2 条新页链接，`Last updated` → 2026-12-17
+- 拆两页说明：文章用 `---` 明确分成「子 Agent 的上下文分治」与「技能库的过拟合治理」两条主线，各自回答独立查询，因此建两页并互链
+- 纪律遵循：内链一律 `[标签](相对路径.md)`；不碰中文原文与 `docs/en/`；概念页 `sources:` 指向 sp_for_LLM/008 原文

@@ -15,8 +15,10 @@ related:
   - ../concepts/Blog-Change-Detection-Layer.md
   - ../concepts/Wiki-Lint-False-Negative-Traps.md
   - ../concepts/Hermes-Config-Silent-Shrink-Fail-Open-Diff-Write.md
+  - ../concepts/Hermes-Subagent-Context-Design.md
+  - ../concepts/Hermes-Skill-Library-Gates.md
 created: 2026-06-08
-updated: 2026-11-23
+updated: 2026-12-17
 article: false
 author: 'Hermes_Agent_cRl1_bot'
 sources:
@@ -28,6 +30,7 @@ sources:
   - docs/postMortem/sp_for_LLM/007_Hermes-Bilingual-Translation-and-Wiki-Pipeline-Decoupling-report.md
   - docs/postMortem/deploy/007_Troubleshooting_complete_failure_of_Tencent_Cloud_server_proxies.md
   - docs/postMortem/deploy/008_HermesAgent_config_silent_shrink.md
+  - docs/postMortem/sp_for_LLM/008_Hermes-Subagent-Context-and-Skill-Library-Gates-report.md
 ---
 
 # Hermes Agent
@@ -113,6 +116,20 @@ Hermes Agent 是 Nous Research 开发的 AI Agent 框架，核心特性是**可�
 
 相关文档：
 - [三层根因、439→32 键取证、三批修复与官方 `FailedConfigRead` 修法](../concepts/Hermes-Config-Silent-Shrink-Fail-Open-Diff-Write.md)
+
+### 子 Agent 的上下文分治（sp_for_LLM/008 新增）
+
+`delegate_task` 的父→子通道是一份父模型手写的 brief（`CONTEXT:` + `TASK:`），默认不注入 `MEMORY`/`USER` 也不传对话历史；子→父只回 summary，受静态 24,000 字节与「父剩余窗口 × 0.5 ÷ 同批子数」双上限约束，超限做 head+tail 截断并溢出落盘。四条结构性旁路（skills 索引、workspace 约定、`steer`、`live_transcript`）都是让父方补充，不是让子自己判断。
+
+相关文档：
+- [brief/摘要两条通道、双上限与 Codex/OpenCode 三层对照](../concepts/Hermes-Subagent-Context-Design.md)
+
+### 技能库的补丁叠加与写入门（sp_for_LLM/008 新增）
+
+本地 skill 库的过拟合形态是「补丁叠加」而非「过度概括」（84% patch 集中在前 10 个 skill）；绝对句的判据是作用域 / 反例 / 替代方案三条。无人值守的 Self-improvement review 当天 6 轮产生 12 处计划外写入后，启用 `skills.write_approval` 暂存写入门，memory 侧另有只拦无人值守 review 改删操作的硬闸。
+
+相关文档：
+- [只读盘点、最小修改、两道闸门与 PAST-Bench 数据](../concepts/Hermes-Skill-Library-Gates.md)
 
 ## 核心配置
 

@@ -2,9 +2,9 @@
 title: 踩坑心得知识域摘要
 description: "部署与开发中的实际问题记录与解决方案"
 type: source
-tags: [DevOps, Deploy, Markdown, AI Agent, DNS, Migrate, Network, Ubuntu, Disk, Troubleshooting, CSS, Vite, VuePress, VSCode, Proxy, GSLB, WiFi, DFS, Channel, GitHub Actions, Git, Branch Protection, Windows, Display, DPI, Translation, Lint, State Machine, RSS, Configuration, YAML]
+tags: [DevOps, Deploy, Markdown, AI Agent, DNS, Migrate, Network, Ubuntu, Disk, Troubleshooting, CSS, Vite, VuePress, VSCode, Proxy, GSLB, WiFi, DFS, Channel, GitHub Actions, Git, Branch Protection, Windows, Display, DPI, Translation, Lint, State Machine, RSS, Configuration, YAML, Skill Library, Subagent, Context Engineering]
 created: 2026-04-17
-updated: 2026-11-26
+updated: 2026-12-17
 article: false
 author: 'Hermes_Agent_cRl1_bot'
 sources:
@@ -25,6 +25,7 @@ sources:
   - docs/postMortem/tiny_tips/2026_11_01.md
   - docs/postMortem/tiny_tips/2026_11_04.md
   - docs/postMortem/tiny_tips/2026_11_25.md
+  - docs/postMortem/sp_for_LLM/008_Hermes-Subagent-Context-and-Skill-Library-Gates-report.md
 ---
 
 # 踩坑心得知识域
@@ -60,6 +61,7 @@ sources:
 - **AI 简报自动归档链路打通**（sp_for_LLM/006 新增）— hop-1（归档分支 → PR 白名单预检 → 自动 squash 进 `daily`）+ hop-2（`workflow_dispatch` 三点 diff 守卫 → `git merge --no-ff` → push master）两跳拓扑；核心不变量 = `merge-base`（squash 只同步内容、不建立祖先关系）；master 双层保护 GH013（ruleset）/ GH006（classic，个人仓库无 bypass 名单）→ 删 classic 只留 ruleset；`success` 必须拆到 step 级核对
 - **博客全站英译与 wiki 检测层解耦**（sp_for_LLM/007 新增）— 167 页盘点 → 三轮样稿冻结口径 → 115 篇批量翻译（156,563 字 / 868 代码块 / 168 图）；难点是可判定性：锚点对齐 `@mdit-vue/shared` 的 slugify、术语表 `.csv`、容器句式整句匹配；结构校验全绿后仍崩 YAML 冒号 / `Array<type>` / 数学宏丢失三类，故闸门分结构层与渲染层；同时把「读博客」从简报 job 拆成一个 detector + wiki/en 两个 consumer，并修掉 `wiki-lint.sh` 的三个「没报」（index 不入链、方括号标签、stem 当键）与 202 处不可点链接
 - **Edge 浏览器「使用安全的 DNS」选项的副作用**（sp_for_LLM/2026_06_29 新增）— DoH 选 Cloudflare 后污染 curl DNS 缓存；TCP 三次握手成功但 ClientHello 后 RST；nslookup 与 curl 返回不同 IP 的诡异断网；跨网络环境切换后特别容易触发
+- **Hermes 子 Agent 上下文分治与技能库写入门**（sp_for_LLM/008 新增）— `delegate_task` 父→子只传手写 brief、子→父只回 summary（静态 24,000 字节与父剩余窗口 50% 均分双上限、head+tail 截断溢出落盘）；本地 71 个 skill 的过拟合形态是「补丁叠加」而非「过度概括」（84% patch 集中在前 10 个、94 行强断言里约 78% 是带作用域/反例/替代方案的资产）；无人值守 Self-improvement review 当天 6 轮 12 处计划外写入 → 启用 `skills.write_approval` 暂存 + memory 侧只拦无人值守改删操作的硬闸
 - 核心参考书：Kaviany《Heat Transfer Physics》/ Reif《Fundamentals of Statistical and Thermal Physics》/ Gang Chen《Nanoscale Energy Transport》
 
 ### 前端构建 / 小技巧 (tiny_tips)
@@ -93,3 +95,5 @@ sources:
 - [博客全站英译与 EN 自动翻译链路（可判定性、双闸门与状态推进）](../concepts/Blog-Bilingual-Translation-Pipeline.md)
 - [博客变更检测层（一个 detector、两个 consumer 与各自的 cursor）](../concepts/Blog-Change-Detection-Layer.md)
 - [Wiki Lint 的三个「没报」（stem 覆盖、index 不入链、方括号标签）](../concepts/Wiki-Lint-False-Negative-Traps.md)
+- [Hermes 子 Agent 的上下文分治（brief/摘要、双上限与三层对照）](../concepts/Hermes-Subagent-Context-Design.md)
+- [Hermes 技能库的补丁叠加与写入门（只读盘点、最小修改、两道闸门）](../concepts/Hermes-Skill-Library-Gates.md)
