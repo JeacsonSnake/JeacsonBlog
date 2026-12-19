@@ -429,3 +429,14 @@ title: Wiki Log
   - **MODIFY** `index.md` — AI Agent 段加 2 条新页链接，`Last updated` → 2026-12-17
 - 拆两页说明：文章用 `---` 明确分成「子 Agent 的上下文分治」与「技能库的过拟合治理」两条主线，各自回答独立查询，因此建两页并互链
 - 纪律遵循：内链一律 `[标签](相对路径.md)`；不碰中文原文与 `docs/en/`；概念页 `sources:` 指向 sp_for_LLM/008 原文
+
+## [2026-12-20] ingest | 014-Hermes Self-improvement review 频次过高 —— Be ACTIVE 提示词、待定状态缺失与阈值调整
+- Source article: `docs/postMortem/tiny_tips/2026_12_19.md`（2026-12-19 发布，tiny_tips）
+- 定位：该文是 013 号 ingest 中 [Hermes 技能库的补丁叠加与写入门](./concepts/Hermes-Skill-Library-Gates.md) 的直接续篇——013 写了「写入审批两道闸门」，本文讲「闸门只拦生效、不拦触发」，追问的是「为什么 review 不停触发、怎么压下来」，因此新建独立概念页并互链
+- Wiki pages created:
+  - **CREATE** `concepts/Hermes-Self-Improvement-Review-Frequency.md` — 问题表现（write_approval 全开仍不减触发；自审 pending skills 的 prompt 与五类审查错误，每核查一次又生成一条）；三处源码根因（复盘提示词 Be ACTIVE 必须产出 / 只拿本轮快照看不到「待定」状态 / `skills.creation_nudge_interval` 与 `memory.nudge_interval` 默认 10）；外部调研（官方 issue 全部 OPEN，被当 Feature）；调整 = `skills.creation_nudge_interval` → 80 + `SOUL.md` 写入「Background review writes」五条约束
+- Wiki pages modified:
+  - **MODIFY** `entities/Hermes-Agent.md` — `related:` 补 1 条、`sources:` 补 tiny_tips/2026_12_19；新增「Self-improvement review 频次过高」小节（1 段摘要 + 1 条链接，不复制概念正文），`updated` → 2026-12-20
+  - **MODIFY** `sources/PostMortem.md` — tags 补 Self-improvement，`sources:` 补 tiny_tips/2026_12_19，tiny_tips 节加一条摘要，关联段加 1 条链接，`updated` → 2026-12-20
+  - **MODIFY** `index.md` — AI Agent 段加 1 条新页链接，`Last updated` → 2026-12-20
+- 纪律遵循：内链一律 `[标签](相对路径.md)`；不碰中文原文与 `docs/en/`；概念页 `sources:` 指向 tiny_tips/2026_12_19 原文

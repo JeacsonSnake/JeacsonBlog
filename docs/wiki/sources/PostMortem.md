@@ -2,9 +2,9 @@
 title: 踩坑心得知识域摘要
 description: "部署与开发中的实际问题记录与解决方案"
 type: source
-tags: [DevOps, Deploy, Markdown, AI Agent, DNS, Migrate, Network, Ubuntu, Disk, Troubleshooting, CSS, Vite, VuePress, VSCode, Proxy, GSLB, WiFi, DFS, Channel, GitHub Actions, Git, Branch Protection, Windows, Display, DPI, Translation, Lint, State Machine, RSS, Configuration, YAML, Skill Library, Subagent, Context Engineering]
+tags: [DevOps, Deploy, Markdown, AI Agent, DNS, Migrate, Network, Ubuntu, Disk, Troubleshooting, CSS, Vite, VuePress, VSCode, Proxy, GSLB, WiFi, DFS, Channel, GitHub Actions, Git, Branch Protection, Windows, Display, DPI, Translation, Lint, State Machine, RSS, Configuration, YAML, Skill Library, Subagent, Context Engineering, Self-improvement]
 created: 2026-04-17
-updated: 2026-12-17
+updated: 2026-12-20
 article: false
 author: 'Hermes_Agent_cRl1_bot'
 sources:
@@ -26,6 +26,7 @@ sources:
   - docs/postMortem/tiny_tips/2026_11_04.md
   - docs/postMortem/tiny_tips/2026_11_25.md
   - docs/postMortem/sp_for_LLM/008_Hermes-Subagent-Context-and-Skill-Library-Gates-report.md
+  - docs/postMortem/tiny_tips/2026_12_19.md
 ---
 
 # 踩坑心得知识域
@@ -70,6 +71,7 @@ sources:
 - **双屏 GIF 蓝黄斑纹**（tiny_tips/2026_11_01 新增）— 截图也带斑纹 → 排除面板/线缆；分层排除色域、HDR、NVIDIA 颜色覆盖、EDID 后定位到 per-monitor DPI 不一致（内屏 125% / 副屏 100%）→ DWM 跨屏合成按不同比例重采样，硬色度边缘产生过冲/振铃；统一两屏缩放即消失，还原即复现
 - **Switch 搜不到 5GHz WiFi**（tiny_tips/2026_11_04 新增）— Switch 全系 5GHz 仅支持 36/40/44/48（UNII-1），路由器自动选频落到 153（UNII-3）→ SSID 扫描阶段即不可见并静默回退 2.4G；先排除加密/协议，再走本地 Web UI 的 CA 隐藏入口把信道固定为 36，且**必须先关 Auto Channel Finder**（约每 5 天自动覆盖手动设置）；附 Beacon 被动扫描取证与 RSSI 换算
 - **VuePress public 资源与 VSCode Hover 路径差异**（tiny_tips/2026_11_25 新增）— 图片统一迁到 `docs/.vuepress/public/blog_assets/` 后，站点按「public → 站点根」解析 `/blog_assets/…` 正常，但 VSCode 把 `/` 解析为 workspace 根 → Markdown Hover 预览失效；解法 = 仓库根 `mklink /D blog_assets docs\.vuepress\public\blog_assets` + `.gitignore` 排除；附「`markdown.preview.rootPath` 并不存在」的假方案教训
+- **Hermes Self-improvement review 频次过高**（tiny_tips/2026_12_19 新增）— 写入审批只拦生效不拦触发；根因三处：复盘提示词要求「Be ACTIVE 必须产出」、review 只拿本轮快照看不到「待定」状态、`skills.creation_nudge_interval` / `memory.nudge_interval` 默认 10 太低；调整 = 把 `skills.creation_nudge_interval` 升到 80 + `SOUL.md` 写入五条「只写已验证」约束，两天内频率下降；官方 issue 全部 OPEN，被当 Feature
 
 ## 关联
 
@@ -97,3 +99,4 @@ sources:
 - [Wiki Lint 的三个「没报」（stem 覆盖、index 不入链、方括号标签）](../concepts/Wiki-Lint-False-Negative-Traps.md)
 - [Hermes 子 Agent 的上下文分治（brief/摘要、双上限与三层对照）](../concepts/Hermes-Subagent-Context-Design.md)
 - [Hermes 技能库的补丁叠加与写入门（只读盘点、最小修改、两道闸门）](../concepts/Hermes-Skill-Library-Gates.md)
+- [Hermes Self-improvement review 频次过高（提示词 Be ACTIVE / 无已定未定维度 / 阈值 80 与 SOUL.md 约束）](../concepts/Hermes-Self-Improvement-Review-Frequency.md)
