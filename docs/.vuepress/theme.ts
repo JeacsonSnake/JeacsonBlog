@@ -23,7 +23,7 @@ export default hopeTheme({
             serverURL: "https://blogcomment.jeacsonsnake.com/", // your serverURL
         },
         icon: {
-            assets: ['//at.alicdn.com/t/c/font_4219909_64bpqxxnfhg.css'],
+            assets: ['//at.alicdn.com/t/c/font_4219909_gzg837p6kmv.css'],
             prefix: 'iconfont icon-',
         },
         // Feed 插件配置
