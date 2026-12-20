@@ -17,8 +17,9 @@ related:
   - ../concepts/Hermes-Config-Silent-Shrink-Fail-Open-Diff-Write.md
   - ../concepts/Hermes-Subagent-Context-Design.md
   - ../concepts/Hermes-Skill-Library-Gates.md
+  - ../concepts/Hermes-Self-Improvement-Review-Frequency.md
 created: 2026-06-08
-updated: 2026-12-17
+updated: 2026-12-20
 article: false
 author: 'Hermes_Agent_cRl1_bot'
 sources:
@@ -31,6 +32,7 @@ sources:
   - docs/postMortem/deploy/007_Troubleshooting_complete_failure_of_Tencent_Cloud_server_proxies.md
   - docs/postMortem/deploy/008_HermesAgent_config_silent_shrink.md
   - docs/postMortem/sp_for_LLM/008_Hermes-Subagent-Context-and-Skill-Library-Gates-report.md
+  - docs/postMortem/tiny_tips/2026_12_19.md
 ---
 
 # Hermes Agent
@@ -130,6 +132,13 @@ Hermes Agent 是 Nous Research 开发的 AI Agent 框架，核心特性是**可�
 
 相关文档：
 - [只读盘点、最小修改、两道闸门与 PAST-Bench 数据](../concepts/Hermes-Skill-Library-Gates.md)
+
+### Self-improvement review 频次过高（tiny_tips/2026_12_19 新增）
+
+写入审批只拦生效、不拦触发：复盘提示词要求「必须产出」、review 只拿本轮会话快照而看不到「待定」状态、`creation_nudge_interval` / `nudge_interval` 默认 10 太低。把 `skills.creation_nudge_interval` 提到 80 并在 `SOUL.md` 写入「只写本轮验证过的、用户决定不写进 skill」等约束后频率下降；官方 issue 相关条目仍全部 OPEN。
+
+相关文档：
+- [三处源码根因、五类审查错误、SOUL.md 五条约束](../concepts/Hermes-Self-Improvement-Review-Frequency.md)
 
 ## 核心配置
 
