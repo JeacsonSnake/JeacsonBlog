@@ -10,5 +10,5 @@ layout: Blog
 bgImage: /assets/img/HomepageFrontImg.jpg
 heroFullScreen: true
 
-footer: "Code: MIT · Content: CC BY-SA 4.0 | Copyright © 2023-present She Zixiang"
+footer: "Code: MIT · Content: CC BY-SA 4.0 | Copyright © 2023-present SHE Zixiang"
 ---

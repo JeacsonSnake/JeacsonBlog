@@ -134,7 +134,7 @@ export default hopeTheme({
             // 频道设置
             channel: {
                 // 版权信息
-                copyright: "Copyright © 2023-present Jeacson She",
+                copyright: "Copyright © 2023-present Jeacson SHE",
                 // 发布日期（ISO 格式）
                 pubDate: new Date(),
                 // 更新周期（分钟）
@@ -210,7 +210,7 @@ export default hopeTheme({
     },
     blog: {
         avatar: '/assets/img/avatar.jpg',
-        name: 'Jeacson She',
+        name: 'Jeacson SHE',
         description: "Mind your step",
         medias: {
             'Email': 'https://Jeacson_Snake@outlook.com',
@@ -218,7 +218,7 @@ export default hopeTheme({
         }
     },
     author: {
-        name: "Jeacson She"
+        name: "Jeacson SHE"
     },
     locales: {
         '/': {
