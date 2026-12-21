@@ -17,7 +17,7 @@ timeline: false
 
 🤔 I have a number of self-built websites (**here** is one of them):
 
-- 📚 Blog: it's *here*. Blog update time is not regular, update content including but not limited to: front and back-end related \ computer network related \ embedded related \ robotics related \ their own little whining \ and even a variety of their own interest but not very useful side knowledge.
+- 📚 Blog: it's *here*. Blog update time is not regular, and the update content including but not limited to: Large Language Models (LLMs) \ front-end and back-end development \ computer network \ embedded systems \ robotics related \ the occasional rant, and even various bits of trivia that interest me but may not be particularly practical.
 - 🎲 Bobbing website: This project is a consolidated version of the old project `‘bobing-jettonman’`, adding relevant code on top of the original project to realise a pure front-end `Bo Bing` Game. You can access it by clicking [this link](https://bobing.jeacsonsnake.com/), and if you have interest in this game, you can visit [this Wikipedia website](https://en.wikipedia.org/wiki/Bo_Bing_(game)) for more information.
 - 🎬 There will likely be other websites to come, but as I don't have any new ideas yet, I’ve put it on hold for the other time.
 
