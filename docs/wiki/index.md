@@ -5,7 +5,7 @@ title: JeacsonBlog Wiki
 # JeacsonBlog Wiki
 
 > 基于 Karpathy LLM Wiki 模式构建的个人知识库。以博客原始笔记为 source of truth，由 LLM Agent 增量维护。
-> Last updated: 2026-12-20
+> Last updated: 2026-12-26
 
 ## Sources（知识域摘要）
 
@@ -113,6 +113,7 @@ title: JeacsonBlog Wiki
 - [Hermes 子 Agent 的上下文分治（brief/摘要两条通道 / 双上限 / Codex·OpenCode 三层对照）](./concepts/Hermes-Subagent-Context-Design.md)
 - [Hermes 技能库的补丁叠加与写入门（只读盘点 / 最小修改 / write_approval 与 memory 两道闸门）](./concepts/Hermes-Skill-Library-Gates.md)
 - [Hermes Self-improvement review 频次过高（Be ACTIVE 提示词 / 无已定未定维度 / 阈值 80 + SOUL.md 五条约束）](./concepts/Hermes-Self-Improvement-Review-Frequency.md)
+- [Hermes Agent 大半年食用小记（built-in 2200 字节 vs holographic memory / 模型选型从能力到成本 / 半年产出与五个月监控）](./concepts/Hermes-Agent-Six-Month-Usage-Notes.md)
 
 ### DevOps / 部署
 - [Waline 评论数据从 LeanCloud 迁移至 Neon PostgreSQL 完整流程](./concepts/LeanCloud-to-Neon-Migration.md)

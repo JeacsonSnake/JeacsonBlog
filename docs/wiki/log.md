@@ -440,3 +440,15 @@ title: Wiki Log
   - **MODIFY** `sources/PostMortem.md` — tags 补 Self-improvement，`sources:` 补 tiny_tips/2026_12_19，tiny_tips 节加一条摘要，关联段加 1 条链接，`updated` → 2026-12-20
   - **MODIFY** `index.md` — AI Agent 段加 1 条新页链接，`Last updated` → 2026-12-20
 - 纪律遵循：内链一律 `[标签](相对路径.md)`；不碰中文原文与 `docs/en/`；概念页 `sources:` 指向 tiny_tips/2026_12_19 原文
+
+## [2026-12-26] ingest | 015-一点思索 —— 2026 Hermes Agent 大半年食用小记
+- Source article: `docs/postMortem/sp_for_LLM/009_2026-near-years-notes-on-using-Hermes_Agent.md`（2026-12-25 发布，sp_for_LLM 使用回顾）
+- 定位：是 [003 初版使用心得](./concepts/Hermes-Agent-Cronjob-Setup.md) 同一作者使用记录的续篇，但主体是半年回顾 + Memory 两层对比 + 模型选型观 + 资源监控，引入新论述，因此新建独立概念页
+- Wiki pages created:
+  - **CREATE** `concepts/Hermes-Agent-Six-Month-Usage-Notes.md` — 2026.6.8–2026.12.25 使用回顾：harness 内化后 Openclaw 系沉寂、QClaw 于 2026-12-24 停运；built-in memory 2200 字节硬上限（压缩致丢失/篡改）vs holographic memory（HRR + Fact 编号指针 + SQLite，插件自 2026-10 由 itpartypattaya 维护，无自整理逻辑 → 同一知识点多条 Fact，需手工归档）；LLM 选型从「哪个厉害用哪个」转向「哪个便宜用哪个」；半年产出仅博客英译与每日/每月简报；附五个月 VPS 监控四图（仅参考）
+- Wiki pages modified:
+  - **MODIFY** `entities/Hermes-Agent.md` — `related:` 与 `sources:` 各补 1 项；新增「大半年使用小记」小节（1 段摘要 + 1 条链接，不复制概念正文），`updated` → 2026-12-26
+  - **MODIFY** `sources/PostMortem.md` — tags 补 Memory / Holographic Memory / Model Selection，`sources:` 补 sp_for_LLM/009，sp_for_LLM 节加一条摘要，关联段加 1 条链接，`updated` → 2026-12-26
+  - **MODIFY** `index.md` — AI Agent 段加 1 条新页链接，`Last updated` → 2026-12-26
+- 拆页说明：Memory 两层对比、模型选型观、半年产出同属一篇回顾性随笔，回答同一个问题（这半年用下来怎样），合成一页而不拆
+- 纪律遵循：内链一律 `[标签](相对路径.md)`；不碰中文原文与 `docs/en/`；概念页 `sources:` 指向 sp_for_LLM/009 原文
