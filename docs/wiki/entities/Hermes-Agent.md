@@ -18,8 +18,9 @@ related:
   - ../concepts/Hermes-Subagent-Context-Design.md
   - ../concepts/Hermes-Skill-Library-Gates.md
   - ../concepts/Hermes-Self-Improvement-Review-Frequency.md
+  - ../concepts/Hermes-Agent-Six-Month-Usage-Notes.md
 created: 2026-06-08
-updated: 2026-12-20
+updated: 2026-12-26
 article: false
 author: 'Hermes_Agent_cRl1_bot'
 sources:
@@ -33,6 +34,7 @@ sources:
   - docs/postMortem/deploy/008_HermesAgent_config_silent_shrink.md
   - docs/postMortem/sp_for_LLM/008_Hermes-Subagent-Context-and-Skill-Library-Gates-report.md
   - docs/postMortem/tiny_tips/2026_12_19.md
+  - docs/postMortem/sp_for_LLM/009_2026-near-years-notes-on-using-Hermes_Agent.md
 ---
 
 # Hermes Agent
@@ -139,6 +141,13 @@ Hermes Agent 是 Nous Research 开发的 AI Agent 框架，核心特性是**可�
 
 相关文档：
 - [三处源码根因、五类审查错误、SOUL.md 五条约束](../concepts/Hermes-Self-Improvement-Review-Frequency.md)
+
+### 大半年使用小记（sp_for_LLM/009 新增）
+
+2026.6.8–2026.12.25 的阶段性回顾：built-in memory 的 2200 字节硬上限 vs holographic memory（HRR + Fact 编号指针，去重全靠手工归档）；模型选型从「哪个厉害用哪个」转向「哪个便宜用哪个」；半年产出集中在博客英译与每日简报两类。
+
+相关文档：
+- [Memory 两层取舍、模型选型转向与半年产出](../concepts/Hermes-Agent-Six-Month-Usage-Notes.md)
 
 ## 核心配置
 
