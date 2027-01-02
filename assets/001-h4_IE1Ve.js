@@ -1,0 +1,1 @@
+var e=`/blog_assets/postMortem/tiny_tips/assets/2026_11_25/000.jpg`,t=`/blog_assets/postMortem/tiny_tips/assets/2026_11_25/001.jpg`;export{e as n,t};
